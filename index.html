@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IUIU Alumni Connect | Islamic University in Uganda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: #f9fafb; }
+        :root {
+            --iuiu-green: #0a5c36;
+            --iuiu-green-light: #1e7e4a;
+            --stanford-red: #8c1515;
+            --stanford-red-dark: #6b0f0f;
+            --gold-accent: #d4af37;
+        }
+        /* Navbar */
+        .top-bar {
+            background: var(--iuiu-green);
+            color: white;
+            padding: 0.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+        }
+        .navbar {
+            background: white;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            border-bottom: 3px solid var(--stanford-red);
+        }
+        .logo h1 { font-size: 1.8rem; font-weight: 700; color: var(--iuiu-green); }
+        .logo span { color: var(--stanford-red); }
+        .nav-links { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+        .nav-links a { text-decoration: none; font-weight: 500; color: #1e293b; }
+        .nav-links a:hover { color: var(--stanford-red); }
+        .btn-nav { padding: 0.5rem 1.2rem; border-radius: 40px; font-weight: 600; cursor: pointer; border: none; }
+        .btn-login { background: var(--stanford-red); color: white; }
+        .btn-signup { border: 2px solid var(--iuiu-green); background: white; color: var(--iuiu-green); }
+        .user-badge { display: flex; align-items: center; gap: 1rem; background: #f1f5f9; padding: 0.3rem 1rem; border-radius: 50px; }
+        .role-badge { background: var(--iuiu-green); color: white; padding: 0.2rem 0.8rem; border-radius: 50px; font-size: 0.75rem; }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(105deg, rgba(10,92,54,0.92) 0%, rgba(140,21,21,0.85) 100%), url('https://placehold.co/1600x500/2c3e2f/ffffff?text=IUIU+Campus');
+            background-size: cover;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        .hero h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: white;
+            padding: 2.5rem 1rem;
+            gap: 1.5rem;
+        }
+        .stat-number { font-size: 2.4rem; font-weight: 800; color: var(--iuiu-green); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 3rem 2rem; }
+        .section-title { font-size: 2rem; font-weight: 700; margin-bottom: 2rem; }
+        .section-title:after { content: ''; display: block; width: 70px; height: 4px; background: var(--stanford-red); margin-top: 8px; }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--stanford-red); }
+        .card i { font-size: 2.2rem; color: var(--stanford-red); margin-bottom: 1rem; }
+        .card h3 { color: var(--iuiu-green); margin-bottom: 0.75rem; }
+        .mentor-card, .event-item {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--stanford-red);
+        }
+        
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 380px;
+            max-width: calc(100vw - 40px);
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+            z-index: 1000;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+        .chat-header {
+            background: var(--iuiu-green);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 28px 28px 0 0;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .chat-messages {
+            height: 350px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: #fefefe;
+        }
+        .bot-msg, .user-msg { display: flex; margin-bottom: 0.75rem; }
+        .bot-msg { justify-content: flex-start; }
+        .user-msg { justify-content: flex-end; }
+        .msg-bubble {
+            padding: 0.6rem 1rem;
+            border-radius: 22px;
+            max-width: 85%;
+        }
+        .bot-msg .msg-bubble { background: #e9ecef; color: #1e293b; }
+        .user-msg .msg-bubble { background: var(--stanford-red); color: white; }
+        .chat-input-area {
+            display: flex;
+            padding: 0.7rem;
+            border-top: 1px solid #ddd;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 40px;
+            background: #f2f2f2;
+            margin-right: 8px;
+        }
+        .chat-input-area button {
+            background: var(--iuiu-green);
+            border: none;
+            color: white;
+            border-radius: 30px;
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+        }
+        .quick-reply { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 12px 12px 12px; }
+        .quick-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+        }
+        .btn-modal {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--stanford-red);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 2rem; margin-top: 2rem; }
+        .hidden { display: none; }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 1rem; }
+            .chat-widget { width: 340px; right: 15px; bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div><i class="fas fa-graduation-cap"></i> IUIU Alumni Portal | Empowering Generations</div>
+    <div><a href="#" style="color:white;">alumni@iuiu.ac.ug</a></div>
+</div>
+
+<nav class="navbar">
+    <div class="logo"><h1>IUIU <span>AlumniConnect</span></h1></div>
+    <div class="nav-links">
+        <a href="#" id="homeLink">Home</a>
+        <a href="#">Mentorship</a>
+        <a href="#">Events</a>
+        <div id="authButtons">
+            <button class="btn-nav btn-login" id="showLoginBtn"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+            <button class="btn-nav btn-signup" id="showSignupBtn"><i class="fas fa-user-plus"></i> Sign Up</button>
+        </div>
+        <div id="userInfo" class="user-badge" style="display:none;">
+            <i class="fas fa-user-circle"></i>
+            <span id="userNameDisplay"></span>
+            <span id="userRoleDisplay" class="role-badge"></span>
+            <button id="logoutBtn" style="background:#e2e8f0; border:none; padding:0.3rem 1rem; border-radius:40px;"><i class="fas fa-sign-out-alt"></i></button>
+        </div>
+    </div>
+</nav>
+
+<section class="hero" id="heroSection">
+    <h2>Bridge, Connect & Thrive <br> with IUIU Alumni Network</h2>
+    <p>Powered by AI — your 24/7 intelligent assistant for mentorship, events, and lifelong connection.</p>
+</section>
+
+<section class="stats" id="statsSection">
+    <div class="stat-item"><div class="stat-number">12K+</div><div>Global Alumni</div></div>
+    <div class="stat-item"><div class="stat-number">45+</div><div>Countries</div></div>
+    <div class="stat-item"><div class="stat-number">230+</div><div>Mentors Active</div></div>
+</section>
+
+<div class="container" id="mainContent">
+    <h2 class="section-title">Why AlumniConnect?</h2>
+    <div class="cards-grid">
+        <div class="card"><i class="fas fa-robot"></i><h3>AI Chat Assistant</h3><p>24/7 support for transcripts, events, mentorship.</p></div>
+        <div class="card"><i class="fas fa-handshake"></i><h3>Mentorship Hub</h3><p>Connect with experienced alumni.</p></div>
+        <div class="card"><i class="fas fa-calendar-alt"></i><h3>Smart Events</h3><p>Reunions, webinars, networking.</p></div>
+    </div>
+    
+    <h2 class="section-title" style="margin-top: 3rem;">✨ Featured Mentors</h2>
+    <div id="mentorList"></div>
+    
+    <h2 class="section-title" style="margin-top: 2rem;">📅 Upcoming Events</h2>
+    <div id="eventList"></div>
+</div>
+
+<footer>
+    <p>© 2025 Islamic University in Uganda - AlumniConnect | Powered by Conversational AI</p>
+</footer>
+
+<!-- Chat Widget -->
+<div class="chat-widget" id="chatWidget">
+    <div class="chat-header" id="chatHeader">
+        <span><i class="fas fa-comment"></i> IUIU Alumni Assistant</span>
+        <i class="fas fa-chevron-down" id="toggleIcon"></i>
+    </div>
+    <div id="chatBody">
+        <div class="chat-messages" id="chatMessages">
+            <div class="bot-msg"><div class="msg-bubble">👋 Salaam! I'm AlumConnect AI. Ask me about mentorship, events, transcripts!</div></div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Type your question...">
+            <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div class="quick-reply">
+            <button class="quick-btn" data-msg="I want to become a mentor">🤝 Become mentor</button>
+            <button class="quick-btn" data-msg="Show me upcoming events">📅 Events</button>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <span style="float:right; cursor:pointer; font-size:28px;" id="closeLoginBtn">&times;</span>
+        <h2>Sign In</h2>
+        <form id="loginForm">
+            <div class="form-group"><input type="email" id="loginEmail" placeholder="Email" required></div>
+            <div class="form-group"><input type="password" id="loginPassword" placeholder="Password" required></div>
+            <button type="submit" class="btn-modal">Login</button>
+        </form>
+        <p style="text-align:center; margin-top:1rem;">No account? <span id="switchToSignup" style="color:var(--stanford-red); cursor:pointer;">Sign Up</span></p>
+    </div>
+</div>
+
+<!-- Signup Modal -->
+<div id="signupModal" class="modal">
+    <div class="modal-content">
+        <span style="float:right; cursor:pointer; font-size:28px;" id="closeSignupBtn">&times;</span>
+        <h2>Create Account</h2>
+        <form id="signupForm">
+            <div class="form-group"><input type="text" id="signupName" placeholder="Full Name" required></div>
+            <div class="form-group"><input type="email" id="signupEmail" placeholder="Email" required></div>
+            <div class="form-group"><select id="signupRole"><option value="alumni">Alumni</option><option value="student">Current Student</option></select></div>
+            <div class="form-group"><input type="password" id="signupPassword" placeholder="Password (min 4 chars)" required></div>
+            <button type="submit" class="btn-modal">Sign Up</button>
+        </form>
+        <p style="text-align:center; margin-top:1rem;">Already have an account? <span id="switchToLogin" style="color:var(--stanford-red); cursor:pointer;">Sign In</span></p>
+    </div>
+</div>
+
+<script>
+    // ========== DATA ==========
+    const mentors = [
+        { name: "Dr. Fatima Nabulime", role: "Tech Lead", field: "Computer Science" },
+        { name: "Mr. Hamza Kiyemba", role: "Finance Director", field: "Islamic Banking" }
+    ];
+    const events = [
+        { title: "Annual IUIU Grand Reunion", date: "May 15, 2025", venue: "Kampala Campus" },
+        { title: "Career Mentorship Webinar", date: "April 28, 2025", venue: "Zoom" }
+    ];
+    
+    function renderMentors() {
+        document.getElementById('mentorList').innerHTML = mentors.map(m => `<div class="mentor-card"><strong>${m.name}</strong> - ${m.role} (${m.field})</div>`).join('');
+    }
+    function renderEvents() {
+        document.getElementById('eventList').innerHTML = events.map(e => `<div class="event-item"><strong>${e.title}</strong> — ${e.date} | ${e.venue}</div>`).join('');
+    }
+    renderMentors(); renderEvents();
+    
+    // ========== AUTH ==========
+    const USERS_KEY = 'iuiu_users';
+    function getUsers() { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); }
+    function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+    function getCurrentUser() { return JSON.parse(localStorage.getItem('iuiu_current') || 'null'); }
+    function setCurrentUser(u) { localStorage.setItem('iuiu_current', JSON.stringify(u)); }
+    function clearCurrentUser() { localStorage.removeItem('iuiu_current'); }
+    
+    function updateUI() {
+        const user = getCurrentUser();
+        if (user) {
+            document.getElementById('authButtons').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'flex';
+            document.getElementById('userNameDisplay').innerText = user.name;
+            document.getElementById('userRoleDisplay').innerText = user.role === 'alumni' ? 'Alumni' : 'Student';
+        } else {
+            document.getElementById('authButtons').style.display = 'flex';
+            document.getElementById('userInfo').style.display = 'none';
+        }
+    }
+    
+    document.getElementById('signupForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('signupName').value;
+        const email = document.getElementById('signupEmail').value;
+        const role = document.getElementById('signupRole').value;
+        const pwd = document.getElementById('signupPassword').value;
+        if (pwd.length < 4) { alert("Password min 4 chars"); return; }
+        const users = getUsers();
+        if (users.find(u => u.email === email)) { alert("Email exists"); return; }
+        users.push({ id: Date.now(), name, email, role, password: pwd });
+        saveUsers(users);
+        alert("Signup successful! Please login.");
+        document.getElementById('signupModal').style.display = 'none';
+        document.getElementById('loginModal').style.display = 'flex';
+    });
+    
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const pwd = document.getElementById('loginPassword').value;
+        const user = getUsers().find(u => u.email === email && u.password === pwd);
+        if (!user) { alert("Invalid credentials"); return; }
+        setCurrentUser({ id: user.id, name: user.name, email: user.email, role: user.role });
+        alert(`Welcome ${user.name}!`);
+        document.getElementById('loginModal').style.display = 'none';
+        updateUI();
+    });
+    
+    document.getElementById('logoutBtn')?.addEventListener('click', () => { clearCurrentUser(); updateUI(); alert("Logged out"); });
+    document.getElementById('showLoginBtn')?.addEventListener('click', () => document.getElementById('loginModal').style.display = 'flex');
+    document.getElementById('showSignupBtn')?.addEventListener('click', () => document.getElementById('signupModal').style.display = 'flex');
+    document.getElementById('closeLoginBtn')?.addEventListener('click', () => document.getElementById('loginModal').style.display = 'none');
+    document.getElementById('closeSignupBtn')?.addEventListener('click', () => document.getElementById('signupModal').style.display = 'none');
+    document.getElementById('switchToSignup')?.addEventListener('click', () => { document.getElementById('loginModal').style.display = 'none'; document.getElementById('signupModal').style.display = 'flex'; });
+    document.getElementById('switchToLogin')?.addEventListener('click', () => { document.getElementById('signupModal').style.display = 'none'; document.getElementById('loginModal').style.display = 'flex'; });
+    
+    // ========== CHATBOT ==========
+    function getBotReply(msg) {
+        const m = msg.toLowerCase();
+        if (m.includes('mentor')) return "🌟 Great! To become a mentor, please login and visit the Mentorship Hub.";
+        if (m.includes('event')) return "📅 Upcoming: Annual Grand Reunion (May 15) & Career Webinar (April 28).";
+        if (m.includes('transcript')) return "📜 For transcripts, contact Academic Registrar or login to request.";
+        return "Thank you! I can help with mentorship, events, or transcripts. Just ask!";
+    }
+    function addMessage(text, isUser) {
+        const div = document.createElement('div');
+        div.className = isUser ? 'user-msg' : 'bot-msg';
+        div.innerHTML = `<div class="msg-bubble">${text}</div>`;
+        document.getElementById('chatMessages').appendChild(div);
+        document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+    }
+    document.getElementById('sendBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('chatInput');
+        if (!inp.value.trim()) return;
+        addMessage(inp.value, true);
+        const reply = getBotReply(inp.value);
+        setTimeout(() => addMessage(reply, false), 300);
+        inp.value = '';
+    });
+    document.querySelectorAll('.quick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.getElementById('chatInput').value = btn.getAttribute('data-msg');
+            document.getElementById('sendBtn').click();
+        });
+    });
+    document.getElementById('chatHeader')?.addEventListener('click', () => {
+        const body = document.getElementById('chatBody');
+        body.style.display = body.style.display === 'none' ? 'block' : 'none';
+    });
+    
+    updateUI();
+    
+    // Demo accounts preload
+    if (getUsers().length === 0) {
+        saveUsers([
+            { id: 1, name: "Aisha Demo", email: "alumni@demo.com", role: "alumni", password: "1234" },
+            { id: 2, name: "John Student", email: "student@demo.com", role: "student", password: "1234" }
+        ]);
+    }
+</script>
+</body>
+</html>
